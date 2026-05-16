@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored ? stored === 'dark' : prefersDark;
+          if (isDark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/my-website/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="一个个人品牌站，记录我做过的项目、写过的思考、走过的路。" />
+    <title>Johnson</title>
+    <script type="module" crossorigin src="/my-website/assets/index-CVEVI3Rv.js"></script>
+    <link rel="stylesheet" crossorigin href="/my-website/assets/index-fddlLDpg.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
