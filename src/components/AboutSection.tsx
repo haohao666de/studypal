@@ -1,3 +1,4 @@
+// Deprecated — not referenced by App; cleanup tracked in a follow-up change.
 const paragraphs = [
   '段一占位。这里写一段简洁的自我介绍——你是谁、当前在做什么、最关心的方向是什么。两三句话即可。',
   '段二占位。这里展开你的背景与经历——学习路径、关键项目、积累的能力，构成"为什么是你"的依据。',

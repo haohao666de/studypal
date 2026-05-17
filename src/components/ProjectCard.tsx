@@ -1,3 +1,4 @@
+// Deprecated — not referenced by App; cleanup tracked in a follow-up change.
 import type { Project } from '../data/projects'
 
 function GitHubIcon() {

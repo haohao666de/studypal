@@ -1,3 +1,4 @@
+// Deprecated — not referenced by App; cleanup tracked in a follow-up change.
 export type Project = {
   slug: string
   name: string

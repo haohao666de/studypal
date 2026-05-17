@@ -1,73 +1,55 @@
-# React + TypeScript + Vite
+# StudyPal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> 个人品牌站 → 全栈 AI 学习平台
 
-Currently, two official plugins are available:
+- **前端**：React 19 + Vite 7 + TypeScript + Tailwind CSS v4
+- **后端**：FastAPI + SQLite + JWT 鉴权（详见 [`backend/README.md`](./backend/README.md)）
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Live
 
-## React Compiler
+- 前端：`https://<your-username>.github.io/my-website/` *(填入实际部署后的 URL)*
+- 后端 API：`https://studypal-api.fly.dev` *(部署到 Fly.io)*
+- 健康检查：`https://studypal-api.fly.dev/api/health`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local Development
 
-## Expanding the ESLint configuration
+```bash
+# 1. 前端
+npm install
+cp .env.example .env.development
+# 把 VITE_API_BASE_URL 指向本地后端，如 http://localhost:8000
+npm run dev
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 2. 后端（另开终端）
+cd backend
+python -m venv .venv && .venv/Scripts/activate   # Windows
+pip install -e ".[dev]"
+cp .env.example .env
+alembic upgrade head
+python -m app.seeds.achievements
+uvicorn app.main:app --reload --port 8000
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Build & Deploy
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# 前端构建
+npm run build
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 手动部署到 GitHub Pages（可选——CI 已自动化）
+npm run deploy
 ```
+
+`push` 到 `main` 触发：
+
+| 改动                          | 工作流                                  | 目标               |
+| ----------------------------- | --------------------------------------- | ------------------ |
+| `src/**` / `vite.config.ts`   | `.github/workflows/deploy-frontend.yml` | GitHub Pages       |
+| `backend/**`                  | `.github/workflows/deploy-backend.yml`  | Fly.io             |
+
+## Tech & Conventions
+
+- **OpenSpec**：所有功能变更走 `openspec/changes/` 流程，规范以中文 + RFC 2119 写
+- **TypeScript** 严格模式，函数式组件
+- **Tailwind v4** 暗色模式：`<html>` 切换 `.dark` class
+- 详细规则见 [`CLAUDE.md`](./CLAUDE.md)

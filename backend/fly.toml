@@ -1,0 +1,41 @@
+# Fly.io configuration for StudyPal backend.
+# Single machine + 3GB persistent volume hosting SQLite at /data/studypal.db.
+# Run `flyctl launch --no-deploy --name studypal-api` first, then `flyctl deploy`.
+
+app = "studypal-api"
+primary_region = "hkg"
+
+[build]
+
+[env]
+  PORT = "8080"
+  DATABASE_URL = "sqlite:////data/studypal.db"
+
+[[mounts]]
+  source = "studypal_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+[[http_service.checks]]
+  grace_period = "10s"
+  interval = "15s"
+  method = "get"
+  path = "/api/health"
+  protocol = "http"
+  timeout = "5s"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 256

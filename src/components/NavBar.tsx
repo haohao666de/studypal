@@ -1,3 +1,4 @@
+// Deprecated — not referenced by App; cleanup tracked in a follow-up change.
 import { useEffect, useState } from 'react'
 import DarkModeToggle from './DarkModeToggle'
 

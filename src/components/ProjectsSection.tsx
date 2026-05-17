@@ -1,3 +1,4 @@
+// Deprecated — not referenced by App; cleanup tracked in a follow-up change.
 import { projects } from '../data/projects'
 import ProjectCard from './ProjectCard'
 
